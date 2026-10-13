@@ -16,7 +16,7 @@ resource hook matched Bash only and guarded duplicate creation only.
 ## Evidence
 
 - Python resource, lifecycle, CLI and deployment-tool regression suite:
-  **118 passed, 8 subtests passed**. Inventories and device executors are fixtures.
+  **121 passed, 8 subtests passed** after live-host follow-up. Inventories and device executors are fixtures.
 - Native Swift request/decoding tests: **2 passed**. The production connection
   request is serialized as a bridge artifact for the Codex probe. Volume
   connections retain their existing usage-lease behavior.
@@ -53,10 +53,30 @@ python3 -m pytest -q tests/test_resource_policy.py tests/test_work_resources.py 
 ## Current account boundary
 
 The isolated probe explicitly vets its temporary hooks and uses Codex's
-one-invocation trust bypass. It does not write account trust. The current
-account's four hooks remained **untrusted** at the last runtime diagnosis.
-User review in `/hooks` and a subsequent normal host invocation remain required
-before claiming protection is active in the user's desktop chat.
+one-invocation trust bypass. It does not write account trust.
+
+After the user reviewed the hooks on 2026-10-13, the installed runtime reported
+all 12 enabled hooks as **trusted**: four Modore hooks and eight QuotaPie
+lifecycle registrations. A separate legacy long-running-command guard remains
+disabled. No hook trust was written by this task.
+
+The current desktop conversation then received the production UserPromptSubmit
+context, with a matching session/turn receipt. Normal tool execution (without
+any trust bypass) accepted a harmless marker script, and the production
+PreToolUse guard rejected both direct and shell-wrapped invocations carrying a
+physical-device command token. The marker ran exactly once, on the allowed
+control call. The script cannot access devices; neither rejected call invoked
+a physical-device utility. This verifies prompt injection and shell enforcement
+in the actual desktop host. This turn's Stop event has not yet occurred at the
+time of recording; its prior lifecycle verification remains the fixture suite.
+
+Live verification also exposed an overblocking bug: Python heredoc bodies were
+parsed as shell tokens, so an apostrophe in harmless text caused a denial.
+Heredoc bodies are now handled as input data, with interpreter bodies retained
+for bounded device-code inspection. The actual desktop host accepted the same
+benign heredoc after the fix and continued to deny the wrapped device-token
+probe. Regression tests cover benign bodies, dangerous bodies and quoted
+heredoc markers.
 
 This policy inspects supported shell/MCP calls; it cannot prevent arbitrary
 encoded or dynamically generated programs, edits to its own policy by an
