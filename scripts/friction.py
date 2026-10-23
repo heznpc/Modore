@@ -6,15 +6,13 @@ scree maps the debris agent sessions leave on disk. friction reads the same
 session stores for the opposite question: inside those transcripts, which turns
 are the operator telling the agent it got the behaviour wrong?
 
-Deterministic port of canary's `lib/sessions/friction.ts` (archived 2026-08).
+Deterministic port of canary's `lib/sessions/friction.ts`.
 Keyword and tone matching only — no model anywhere in the judgment path, the
 same contract every other Modore verdict is held to. The 9-category taxonomy
-and its severity ladder come from a 2026-07 human audit of 2,630 genuine user
-turns yielding 515 findings; that figure is cited from canary's own record and
-is not re-derived here.
+and its severity ladder are adapted from canary.
 
 Review aid, not ground truth: keyword/tone matching both under- and
-over-catches relative to the human audit that produced the taxonomy. Every
+over-catches, so findings require review. Every
 verdict carries `evidence: preview`.
 
 Content contract (the deliberate exception, stated plainly):
@@ -78,8 +76,7 @@ FRICTION_CATEGORIES = (
     CATCH_ALL_CATEGORY,
 )
 
-TAXONOMY_BASIS = ("9-category taxonomy and severity ladder derived from a 2026-07 human audit "
-                  "of 2,630 user turns / 515 findings (canary); cited, not re-derived here")
+TAXONOMY_BASIS = "9-category taxonomy and severity ladder adapted from canary"
 
 QUOTE_CAP = 200
 
